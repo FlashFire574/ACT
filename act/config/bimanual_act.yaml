@@ -1,0 +1,78 @@
+# Bimanual Robot Configuration (Single Source of Truth style)
+# Based on bimanual_moveit SSoT.yaml pattern
+
+robot:
+  name: "bimanual_ur5"
+  type: "ur5e"
+  
+# Arm Configuration
+arms:
+  left:
+    ip_address: "192.168.1.11"
+    port: 29999
+    use_fake_hardware: false
+    joint_limits_file: "joint_limits.yaml"
+    base_frame: "world"
+    ee_frame: "left_tool0"
+    
+  right:
+    ip_address: "192.168.1.12"
+    port: 29999
+    use_fake_hardware: false
+    joint_limits_file: "joint_limits.yaml"
+    base_frame: "world"
+    ee_frame: "right_tool0"
+
+# Gripper Configuration
+grippers:
+  left:
+    port: "/dev/ttyUSB0"
+    baud_rate: 115200
+    model: "robotiq_2f_85"
+    min_width: 0.0
+    max_width: 0.085
+    
+  right:
+    port: "/dev/ttyUSB1"
+    baud_rate: 115200
+    model: "robotiq_2f_85"
+    min_width: 0.0
+    max_width: 0.085
+
+# Camera Configuration
+cameras:
+  wrist_left:
+    type: "orbbec"
+    serial_number: "CA87B0100"
+    resolution: [640, 480]
+    fps: 30
+    mount: "left_gripper"
+    
+  wrist_right:
+    type: "orbbec"
+    serial_number: "CA87B0101"
+    resolution: [640, 480]
+    fps: 30
+    mount: "right_gripper"
+    
+  overhead:
+    type: "orbbec"
+    serial_number: "CA87B0102"
+    resolution: [640, 480]
+    fps: 30
+    mount: "fixed"
+
+# Control Configuration
+control:
+  servo_enabled: false
+  joint_control_rate: 125  # Hz
+  action_mode: "joint_trajectory"  # or "cartesian_twist"
+  safety_margin: 0.05
+
+# Inference Configuration
+inference:
+  device: "cuda:0"
+  fps: 10
+  max_episode_length: 100
+  action_smoothing: true
+  smoothing_factor: 0.7

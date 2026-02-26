@@ -1,0 +1,73 @@
+# ACT Training Configuration
+# Similar to image_ccil/config/pusht_image.yml
+
+# Model Configuration
+model:
+  name: "act"
+  backbone: "efficientnet_b3"
+  num_queries: 16
+  num_action_layers: 4
+  hidden_dim: 256
+  dropout_rate: 0.1
+
+# CVAE Configuration
+cvae:
+  latent_dim: 32
+  kl_weight: 10.0
+  beta_schedule: "linear"  # linear, constant, or warmup
+
+# Training Configuration
+training:
+  num_epochs: 100
+  batch_size: 16
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  num_workers: 4
+  pin_memory: true
+  optimizer: "adam"  # adam or sgd
+  
+  # Data split
+  train_val_split: 0.9
+  
+  # Checkpointing
+  save_freq: 5  # Save every N epochs
+  eval_freq: 5  # Evaluate every N epochs
+
+# Data Configuration
+data:
+  dataset_name: "bimanual_demonstrations"
+  data_dir: "act/data/processed/demo1.pkl"
+  image_size: [480, 640]
+  num_action_frames: 16
+  history_len: 2
+  
+  # Normalization
+  normalize_images: true
+  image_mean: [0.485, 0.456, 0.406]
+  image_std: [0.229, 0.224, 0.225]
+  
+  # Action normalization
+  normalize_actions: true
+  action_min: -1.0
+  action_max: 1.0
+
+# Evaluation Configuration
+evaluation:
+  eval_batch_size: 32
+  num_eval_episodes: 10
+  video_save_freq: 5  # Save videos every N epochs
+  metrics:
+    - "success_rate"
+    - "trajectory_error"
+    - "action_rmse"
+
+# Device Configuration
+device: "cuda:0"
+mixed_precision: false
+
+# Logging
+logging:
+  log_dir: "./outputs/logs"
+  log_freq: 10  # Log metrics every N batches
+  wandb_enabled: false
+  wandb_project: "act_ur5"
